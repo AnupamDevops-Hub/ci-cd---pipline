@@ -24,7 +24,7 @@ jobs:
             echo "======================================"
             echo "Starting deployment..."
             echo "======================================"
-            cd /home/ec2-user/node-cicd-demo/aws-ec2-cicd1
+            cd /home/ec2-user/ci-cd---pipline
             echo "1. Getting latest code..."
             git fetch origin main
             git reset --hard origin/main
@@ -35,10 +35,10 @@ jobs:
             echo "3. Installing dependencies..."
             npm install
             echo "4. Restarting PM2 application..."
-            if pm2 describe node-cicd-demo > /dev/null 2>&1; then
-                pm2 restart node-cicd-demo --update-env
+            if pm2 describe ci-cd---pipline > /dev/null 2>&1; then
+                pm2 restart ci-cd---pipline --update-env
             else
-                pm2 start app.js --name node-cicd-demo/aws-ec2-cicd1
+                pm2 start app.js --name ci-cd---pipline
             fi
             pm2 save
             echo "5. Checking PM2 status..."
